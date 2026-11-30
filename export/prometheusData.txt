@@ -3,12 +3,12 @@ launch_status_broken 0
 launch_status_passed 182
 launch_status_skipped 44
 launch_status_unknown 0
-launch_time_duration 23893
+launch_time_duration 21695
 launch_time_min_duration 0
-launch_time_max_duration 651
-launch_time_sum_duration 10607
-launch_time_start 1796048253871
-launch_time_stop 1796048277764
+launch_time_max_duration 499
+launch_time_sum_duration 9598
+launch_time_start 1796062385116
+launch_time_stop 1796062406811
 launch_problems_known_parabank_defects_(xfail) 44
 launch_retries_retries 0
 launch_retries_run 226
