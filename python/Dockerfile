@@ -1,6 +1,6 @@
 # Image version must match the playwright version pinned in uv.lock,
 # so the preinstalled browsers are compatible.
-FROM mcr.microsoft.com/playwright/python:v1.65.3-noble
+FROM mcr.microsoft.com/playwright/python:v1.66.0-noble
 
 WORKDIR /app
 
