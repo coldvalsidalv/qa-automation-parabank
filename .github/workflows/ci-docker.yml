@@ -1,0 +1,38 @@
+name: Docker image
+
+# The other workflows install the suite straight onto the runner, so nothing
+# else notices when `docker compose run tests` breaks, e.g. after a Playwright
+# bump that needs a system library the base image lacks.
+#
+# Do not make this a required check: it is path-filtered, and a required check
+# that never reports blocks every PR that doesn't touch these paths.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "python/Dockerfile"
+      - "python/.dockerignore"
+      - "python/pyproject.toml"
+      - "python/uv.lock"
+      - "docker-compose.yml"
+      - ".github/workflows/ci-docker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # The command from the README, verbatim.
+      - name: Build the image and run smoke inside it
+        run: docker compose run --rm --build --user "$(id -u):$(id -g)" tests
+
+      - name: ParaBank logs
+        if: failure()
+        run: docker compose logs parabank
