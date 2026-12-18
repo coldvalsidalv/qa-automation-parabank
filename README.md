@@ -196,6 +196,8 @@ demo, no secrets:
   to GitHub Pages.
 - **[ci-dotnet.yml](.github/workflows/ci-dotnet.yml)** — the .NET slice on push/PR
   touching `dotnet/`, and on demand.
+- **[ci-docker.yml](.github/workflows/ci-docker.yml)** — builds the test image and
+  runs smoke inside it, on PRs that touch the Dockerfile, the Python lock or Compose.
 - **[ai-demo.yml](.github/workflows/ai-demo.yml)** — manual AI showcase: installs
   Ollama on the runner and publishes a report with real AI attachments to `/ai-demo`.
 - **[codeql.yml](.github/workflows/codeql.yml)** — static analysis of Python and C#.

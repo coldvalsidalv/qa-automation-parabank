@@ -16,7 +16,10 @@ test-results/
 playwright-report/
 
 # Allure
-allure-results/
+**/allure-results/*
+# Must exist in a fresh clone: Docker creates a missing bind-mount source as
+# root, and the test container running as the host user then cannot write to it.
+!python/allure-results/.gitkeep
 allure-report/
 
 # Coverage
