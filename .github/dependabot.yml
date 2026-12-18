@@ -29,12 +29,6 @@ updates:
       actions:
         patterns: ["*"]
 
-  # Docker base image in the test runner Dockerfile
-  - package-ecosystem: "docker"
-    directory: "/python"
-    schedule:
-      interval: "weekly"
-
   # pre-commit hook revisions (.pre-commit-config.yaml lives at the repo root).
   # Only the pre-commit-hooks mirror is pinned here; ruff and mypy run as
   # local hooks from python/uv.lock and are covered by the uv entry above.

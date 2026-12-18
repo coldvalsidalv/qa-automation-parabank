@@ -172,12 +172,11 @@ python/
 │   ├── ui/              # Playwright UI tests
 │   ├── api/             # httpx REST API tests (incl. test_contracts_api.py)
 │   ├── ai/              # unit tests for the AI module — mocked LLM, no Ollama
-│   ├── test_tooling_pins.py      # guard: versions pinned twice must agree
 │   └── test_allure_categories.py # guard: every xfail lands in its report bucket
 ├── utils/parabank_api.py# API client + self-registration
 ├── utils/contracts.py   # validate a response against a JSON-Schema contract
 ├── conftest.py          # fixtures + AI failure-analysis hook
-└── Dockerfile           # Playwright-python image for the test runner
+└── Dockerfile           # test runner image; browser comes from the locked playwright
 ```
 
 ## Design decisions
